@@ -1,0 +1,1087 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Nm}{\operatorname{Norm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\title{Primitive norm degrees in a power basis after polynomial substitution}
+\author{Pengcheng Chen}\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study norm degrees in a monogenic polynomial order after a
+polynomial substitution. We take primitive coordinate vectors
+outside the lower order and vary the number of allowed powers of
+the generator. For a monic irreducible polynomial split into
+Laurent factors at infinity, a finite linear test for each vector
+of branch degrees depends on the substitution only through its
+degree. For one plus a product of distinct linear factors with
+polynomial centers, at least one difference being nonconstant,
+we determine the full-basis minimum and its equality classes.
+Omitting the highest power preserves the set of norm degrees,
+although the sets of branch vectors can grow strictly at every
+step. With one moving center we compute the full spectrum and
+construct arbitrarily long strict chains of norm-degree spectra.
+For quadratic substitution we determine the first layer giving the
+full spectrum for algebraically independent constant centers and
+exhibit real configurations that reach it earlier.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11D88. Secondary 11R58, 11R27.
+
+\noindent\textit{Keywords.} Polynomial norm forms, power bases,
+Laurent series, units, chip-firing.
+\section{The question and the results}
+Let $a_1,\ldots,a_d\in\C[S]$ be distinct, $d\ge3$, with at least
+one nonconstant difference. Put
+\[
+ f(S,X)=1+\prod_{i=1}^d(X-a_i(S)),\qquad f(S,\beta)=0,\qquad
+ S=P(T),\quad P\in\C[T],\quad m=\deg P\ge2 .
+\]
+For $2\le\ell\le d$ consider
+\[
+ u=\sum_{j=0}^{\ell-1}p_j(T)\beta^j,\qquad
+ \gcd(p_0,\ldots,p_{\ell-1})=1,\qquad
+ (p_0,\ldots,p_{\ell-1})\notin\C[P]^\ell .
+\]
+Call these elements primitive and new. Write $\mathcal N_\ell$
+for the set of degrees in $T$ of their norms to $\C(T)$.
+We ask when the inclusions
+\[
+ \mathcal N_2\subseteq\mathcal N_3\subseteq\cdots\subseteq\mathcal N_d
+\]
+are strict. For example, with centers $0,1,2,3,S$ and $S=T^2$,
+the first two layers have the same minimum six, but eight occurs
+only after allowing a quadratic term. The element
+$T+\beta(\beta-T^2)$ realizes it.
+
+Theorem~\ref{last} proves that $\mathcal N_{d-1}=\mathcal N_d$
+for every such configuration. This is equality of sets of integers.
+In the one-moving-center family the branch vectors grow strictly at
+every step, even the last (Proposition~\ref{strictvectors}).
+Corollary~\ref{long} gives $k$ consecutive strict inclusions of
+integer spectra starting at the binary layer, for any $k$.
+With $d-1$ constant centers and $S$, the
+whole spectrum in the full basis has an interval formula
+(Theorem~\ref{rational}). When $m=2$ and the constants are
+algebraically independent, the least $\ell$ giving the full
+spectrum is $1+\lceil(d-1)/3\rceil$ (Theorem~\ref{star}).
+For $d=14$ this index can drop from six to five while every
+degree of a center difference stays unchanged
+(Proposition~\ref{exceptional}).
+
+The proof separates three issues. Theorem~\ref{vector} tests
+a specified vector of degrees, allowing an arbitrary monic
+irreducible polynomial split at infinity. Theorems~\ref{min}
+and \ref{apery} concern the first value and the finite determination
+of the full spectrum. The proof of Theorem~\ref{last} then uses
+legal chip-firing moves, whereas the proof of Theorem~\ref{star}
+uses factorization on a rational curve.
+
+\paragraph{Related work.}
+Norm form equations on modules are classical. Mason \cite{Mason}
+and Ga\'al \cite[\S3, Corollary 1]{Gaal} give height bounds in
+the nondegenerate setting. For a fixed degree of a polynomial
+right side such bounds can already lead to finite searches by
+interpolation and elimination. The full module here contains
+infinite unit orbits. In the binary setting Ziegler \cite{Zi}
+treats the cubic problem, and Fuchs, Jurasi\'c and Paulin
+\cite[Theorem 1.1 and the following paragraph]{FJP} record
+descent of the solutions in a quartic family. Fuchs and
+Jadrijevi\'c \cite[Theorem 1]{FJ} classify solutions up to a
+degree bound for another quartic family. In the split-center setting,
+Chen \cite[Lemma 2.1, proof of Lemma 2.2 and Proposition 2.3]{Chen}
+gives the local expansions, an interpolation argument and a unit
+basis of the polynomial order. We use these methods in the generality
+of that section. No strict ordering of center degrees is needed.
+
+Simultaneous pole orders on the normal curve belong to the
+theory of generalized Weierstrass semigroups \cite{Delgado,MW}.
+For invariant divisors on Kummer covers, Maharaj's decomposition
+\cite[Theorem 2.2]{Mah} separates powers of a generator.
+See \cite[Theorem 2.2]{Kum} for a single cover. Floor tests at
+totally ramified points, including the extension to signed vectors,
+appear in \cite[Theorem 2.6 and the subsequent discussion]{CMT}.
+Here a general polynomial substitution need not give a cyclic
+cover. We work in the original order. For each allowed prefix of
+the basis we must also avoid a common coordinate zero on every
+finite fiber and exclude the lower order.
+
+\paragraph{Relation to the earlier calculations.}
+The working manuscript \emph{Two restrictions on new elements
+after polynomial substitution} already treats the column test,
+the minimum, finite determination in the full basis and a binary
+gap. The present comparison concerns in particular the last power,
+long chains, and the dependence of intermediate layers on the centers.
+Earlier notes on two coefficient columns, sharp degree thresholds,
+primitive minima and small norms in split orders underlie the
+reductions below.
+
+The companion manuscript \emph{The degree spectrum of primitive
+values after polynomial substitution} gives an explicit binary
+criterion, the reduced component geometry and uniform truncations
+of continued fractions. Its vector existence question is exactly
+our two-coordinate case. We identify the common linear space
+below. We do not infer a uniform truncation or a component
+classification for general layers from the vector test.
+All arguments needed here are included.
+
+\section{Columns of a substitution}
+Let $f(S,X)$ be monic irreducible of degree $d\ge3$ in $X$ over
+$\C[S]$, with all roots $\beta_i$ in $\C((1/S))$. Put $S=P(T)$ with $P\in\C[T]$
+of degree $m\ge2$, and write
+\[
+ K_0=\C(S,\beta),\quad K=K_0(T),\quad
+ A_0=\C[S,\beta],\quad A=\C[T,\beta],\qquad f(S,\beta)=0 .
+\]
+There are $d$ infinite places of $K_0$, one per Laurent root,
+each with $\ord S=-1$. At an extension of any one of them with
+ramification index $e$ we have $-e=m\ord T$. Thus $m\mid e$,
+and $e\le[K:K_0]\le m$ gives total ramification and $[K:K_0]=m$.
+As $[\C(T):\C(S)]=m$, we get $[K:\C(T)]=d$ and linear
+disjointness of $\C(T)$ and $K_0$ over $\C(S)$.
+Write $v_i$ for the highest Laurent exponent in the relevant parameter,
+$\deg 0=-\infty$, and $N_0,N$ for degrees of norms to the respective
+parameter fields. For $0\ne u\in A$ we have
+\[
+ u=\sum_{h=0}^{m-1}T^hu_h,\quad u_h\in A_0,\qquad
+ v_i(u)=\max_h\{m v_i(u_h)+h\},\quad N(u)=\sum_i v_i(u).
+\]
+Indeed $1,T,\ldots,T^{m-1}$ form a free basis over the lower ring and the finite entries
+of the maximum are distinct modulo $m$. A primitive new element
+has relatively prime coordinates in $1,\beta,\ldots,\beta^{d-1}$
+over $\C[T]$ and lies outside $A_0$. Both conditions are invariant
+under multiplication by an old order unit, whose inverse also acts
+over $\C[S]$. Such multiplication need not preserve a proper
+initial segment of the basis. Throughout, a unit means a unit
+of the indicated order. A nonzero element of norm degree zero
+is such a unit, since its multiplication matrix has determinant
+in $\C^\times$ and the adjugate gives its inverse.
+
+\begin{proposition}
+$A^\times=A_0^\times$. Every primitive new element satisfies
+$N(u)\ge m+d-1$.
+\end{proposition}
+\begin{proof}
+For any nonzero column $N(u)\ge mN_0(u_h)+dh\ge dh$, proving
+the unit assertion. For a primitive new element, if all columns lie on a single $\C(S)$-line,
+a primitive polynomial vector over $\C[S]$ spanning it divides
+out to leave scalar polynomial multipliers by B\'ezout. Primitivity
+upstairs then makes their combined multiplier constant.
+Thus two columns $u_j,u_k$ with $j>k$ are independent.
+Put $H=\sum_i\max(v_i(u_j),v_i(u_k))$. If $H=0$, both norm
+degrees are zero and the two vectors of degrees coincide. The ratio
+is a unit with no pole anywhere on the complete normal curve, hence
+constant. Thus $H\ge1$. At most $H$ indices have the second degree
+strictly larger, by subtracting $N_0(u_j)$. Consequently
+\[
+ N(u)\ge mH+dj-(j-k)H\ge m+(d-1)j+k\ge m+d-1 .
+\]
+\end{proof}
+The lower bound and the two-column argument already occur in
+the earlier binary threshold calculations. Here the number of
+coordinates is unrestricted.
+
+
+\begin{theorem}[A test for a prescribed vector]\label{vector}
+Restrict the representatives to the first $\ell$ powers
+$\beta^j$ with $0\le j<\ell$, where $2\le\ell\le d$. For any
+$b\in\Z^d$ set $r_i=b_i\bmod m$ in $[0,m-1]$ and define
+\[
+ V_h=\left\{F\in\C[S][X]_{<\ell}:
+ v_i(F(\beta))\le\left\lfloor\frac{b_i-h}{m}\right\rfloor
+ \text{ for all }i\right\},\qquad 0\le h<m .
+\]
+There is a primitive new element of degree vector $b$ in these
+coordinates if and only if
+\begin{enumerate}
+\item $V_1\ne0$,
+\item $\dim V_0-\dim V_m\ge2$, defining $V_m$ by the same bounds,
+\item for each $i$ the bound at $i$ is attained by some member of
+$V_{r_i}$.
+\end{enumerate}
+In particular the attainable vectors depend on $P$ only through
+$m$. Dimensions here are over $\C$. Given exact arithmetic and
+access to the labeled Laurent expansions, the tests use finite
+linear algebra.
+\end{theorem}
+\begin{proof}
+The column formula identifies the space satisfying the weak bounds
+with $E=\bigoplus_{h=0}^{m-1} V_h$. These spaces are finite dimensional over $\C$.
+Indeed interpolation at any $\ell$ roots bounds each polynomial
+coefficient by the maximum, over the interpolation nodes, of the
+evaluation bound plus the degree of the corresponding Lagrange
+coefficient. For an explicit bound, add $\max(0,v_j(\beta))$ for
+each numerator factor $X-\beta_j$ and subtract the degrees of the
+denominator factors. Only finitely many Laurent coefficients are
+then needed to enforce the bounds. A negative bound on a polynomial
+coefficient sets it to zero. The spaces are nested in decreasing
+order through $V_m$. At each $s\in\C$ evaluation of the polynomial coordinates
+of $V_0$ at $s$ has kernel exactly $(S-s)V_m$, since division
+lowers every finite degree by one. The rank is therefore constant,
+equal to $\dim V_0-\dim V_m$. By the minor criterion this is also
+the rank of its span over $\C(S)$. Necessity follows from the
+presence of a positive column, the independent pair in the
+preceding proof and the distinct residues.
+
+For sufficiency, at each $t\in\C$ consider the linear map
+\[
+ E\longrightarrow\C^\ell,\qquad
+ (F_h)_h\longmapsto\text{coefficient vector of }
+                  \sum_h t^h F_h(P(t),X).
+\]
+The $h=0$ part already has rank at least two at every $t$.
+The incidence set of pairs $(t,(F_h))$ giving zero has dimension
+at most $1+\dim E-2$. Indeed, on each open set in the $t$-line
+where a given two-rowed minor is nonzero we can solve for two
+coordinates of $E$. These finitely many sets cover the line.
+The closure of the projection of the incidence set to $E$ is proper.
+Avoiding that closure ensures primitivity. The third test excludes
+one proper hyperplane of cancellation at each vertex, and the first
+lets us exclude the proper subspace with no positive columns.
+All exclusions hold at once on a nonempty open subset of $E$.
+\end{proof}
+The third test is a drop in dimension when one bound is decreased
+by one. When $A_0$ is normal and $\ell=d$, these spaces are the
+usual spaces of functions with prescribed pole bounds at the
+infinite points and no other poles. Compare the multipoint
+dimension test in \cite[Proposition 2.1(1), preprint]{MW}. For a nonnormal order
+or a restricted basis the definition of $V_h$ imposes additional
+conditions. We ask for existence and leave the polynomial norm
+itself unspecified.
+
+\begin{example}[The three tests are independent]\label{indep}
+Take centers $0,1,S$, in this order, and $\ell=3$.
+The following rows fail just the indicated test. The dimensions
+follow by the rational-function computation in
+Theorem~\ref{rational}.
+\[
+\begin{array}{c|c|ccc|c}
+m&b&\dim V_1&\dim V_0-\dim V_m&\text{all bounds attained}&
+ \text{failed test}\\\hline
+2&(0,0,2)&0&2&\text{yes}&1\\
+2&(1,1,1)&1&1&\text{yes}&2\\
+3&(1,1,5)&2&2&\text{no}&3
+\end{array}
+\]
+In the first row $\beta+2$ is old. In the second row $T$ has
+the desired degrees but has nonconstant content. In the third row
+$V_2=0$ although the last branch requires residue two.
+\end{example}
+
+\paragraph{Comparison with the binary parameter space.}
+For $\ell=2$ write a representative as $X-\beta Y$, with $X,Y$
+polynomials in $T$. Put $\alpha_i=\beta_i(P)$,
+$D=\max_{i\ne j}\deg_S(\beta_i-\beta_j)$, $e=\min b_i$,
+$M=\max b_i$ and $H=M-mD$. Suppose $b$ is attainable, and
+choose $i$ with $b_i=e$. Then
+\[
+ E=\{(X,Y):\deg Y\le H,\ \deg(X-\alpha_iY)\le e\},\qquad
+ \sum_{h=0}^{m-1}\dim V_h=H+e+2 .
+\]
+Indeed there is a branch at distance degree $mD$ from $i$ by the
+ultrametric inequality. Subtraction gives the bound on $Y$.
+For an exact witness of denominator degree $L$ one has
+$b_j=\max(e,L+\deg(\alpha_i-\alpha_j))$ for $j\ne i$,
+including ties by minimality. Thus $M=\max(e,L+mD)$.
+If $M>e$ we have $H=L$, and otherwise all bounds equal $e$.
+This proves the reverse inclusion in both cases.
+
+For the dimension formula take an exact witness $(X_0,Y_0)$.
+Two independent columns with indices $j>k$ have nonzero polynomial
+determinant over $\C[S]$. Subtracting $\beta_i$ times the denominator
+row from the numerator row gives
+\[
+ 0\le m\deg_S\det\le e+L-j-k ,
+\]
+so $H+e\ge L+e\ge1$. For $e\ge0$ the polynomial part of
+$\alpha_iY$ permits $e+1$ free coefficients in $X$.
+For $e<0$ it fixes $X$, and coefficients at
+$T^{-u}$ for $1\le u\le-e-1$ of $\alpha_iY$ must vanish
+(an empty list if $e=-1$). A dependence with weights $\lambda_u$
+on these $-e-1$ rows gives a nonzero
+$Q=\sum_{u=1}^{-e-1}\lambda_u T^{u-1}$.
+Applying it to $Y=1,T,\ldots,T^H$ shows that the polynomial part
+$R$ of $\alpha_iQ$ satisfies $\deg(R-\alpha_iQ)\le-H-2$.
+Hence $RY_0-X_0Q$ has negative degree and is zero.
+Coprimality forces $Y_0\mid Q$, impossible since
+$\deg Q\le-e-2<L$. The rows are independent, proving the formula.
+
+\section{The minimum in the full power basis}
+From here on, as in the introduction, take
+\[
+ f=1+\prod_{i=1}^d(X-a_i),\qquad a_i\in\C[S]
+\]
+with distinct centers and at least one nonconstant difference.
+Write $w_{ij}=\deg(a_i-a_j)$ off the diagonal, $w_{ii}=0$,
+$s_i=\sum_jw_{ij}$ and $E_i=\{j:w_{ij}=0\}$. The zero classes
+form a partition with positive weights across classes, so $s_i>0$.
+We recall the local description in \cite[Lemma 2.1]{Chen}.
+To see splitting, put $t=1/S$, $X=a_i+t^{s_i}Y$. Reduction of
+$f$ modulo $t$ gives $1+c_iY$, $c_i\ne0$, hence a unique lift
+with $v_i(\beta-a_i)=-s_i$ by simple-root lifting. Distinct lifts
+have difference degrees $w_{ij}$. Irreducibility follows as well. A proper monic factor
+would select a proper subset of the lifts. Evaluating at a center
+outside that subset gives a polynomial unit since $f(a_i)=1$.
+Choosing a vertex outside the subset on a positive crossing edge
+gives strictly positive degree instead. At least one nonconstant
+difference is essential. If all differences are constant, translation
+of $X$ gives a polynomial over $\C$, which splits there.
+
+For every nonempty proper subset $J$ of vertices let $I=J^c$ and put
+\[
+ w(i,J)=\sum_{j\in J}w_{ij},\quad C(J)=\sum_{i\in I}w(i,J),
+\]
+\[
+ U_J=\prod_{j\in J}(\beta-a_j),\quad
+ W(J)=mC(J)+|J|+\#\{i\in I:w(i,J)=0\}.
+\]
+The $U_J$ are order units. Define
+$\kappa=\min_i s_i$ and $\mu=\min_i(ms_i+|E_i|)$.
+
+\begin{theorem}\label{min}
+The least $N$ of a primitive new element of $A$ is $\mu$.
+Modulo $A_0^\times$ the complete list of minimizers is
+\[
+ T+c+bU_J,\qquad c\in\C,\quad b\in\C^\times,\quad W(J)=\mu .
+\]
+For singleton sets keep only one index per zero class. With this
+convention there are no repetitions. The linear subspace already
+gives the minimum, but can miss entire classes of minimizers.
+\end{theorem}
+
+\begin{lemma}\label{cuts}
+$\min C=\kappa$ and $\min W=\mu$. The sets attaining $\mu$ are
+exactly the following.
+\begin{enumerate}
+\item A singleton $\{i\}$ with $ms_i+|E_i|=\mu$.
+\item The complement of such a singleton when $|E_i|=d-1$.
+\item A transversal of two zero classes of size two when $d=4$
+and these are all the classes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $J\subseteq E_i$ for $i\in J$, then $C(J)=|J|s_i$ and
+$W(J)=m|J|s_i+|E_i|$. For the rest of the proof assume $J$
+meets two distinct zero classes, so $W(J)=mC(J)+|J|$.
+Put $D=\max w_{ij}$. The relation $w_{ij}<D$ is an equivalence
+relation by the ultrametric inequality.
+
+If $I$ lies in one such class, every $k\in I$ has a $D$-edge to $J$.
+For $i\in I$,
+\[
+ C(J)-s_i=\sum_{k\in I\setminus\{i\}}(w(k,J)-w_{ki})\ge |I|-1.
+\]
+Thus $W(J)\ge ms_i+d-1+(m-1)(|I|-1)$, giving only case 2
+at equality. Otherwise every $k\in J$ has a $D$-edge to $I$.
+For each $i\in J$,
+\[
+ C(J)-s_i=\sum_{k\in J\setminus\{i\}}(w(k,I)-w_{ki})\ge0 .
+\]
+If $|E_i|>|J|$, take $k\in J\setminus E_i$. Its summand is at least
+$(|I\cap E_i|-1)w_{ki}\ge |E_i|-|J|$, giving strict inequality for
+$W$ since $m\ge2$. Equality with $\mu$ therefore requires
+$C(J)=s_i$ and $|E_i|=|J|$ for every $i\in J$.
+All internal edges in $J$ then have weight $D$ and each vertex
+there has exactly one positive edge to $I$, of weight $D$.
+Each such vertex is in a different zero class, with precisely
+$|I|-1$ others of its class in $I$. Hence $|E_i|=|I|=|J|$.
+The $|J|$ disjoint classes of this size force
+$|J|^2\le 2|J|$ and $|J|=2$. Conversely the three cases give
+equality by direct substitution. The same estimates on $C$ prove
+its asserted minimum.
+\end{proof}
+
+\paragraph{Reduction and interpolation.}
+Let $L$ have diagonal $s_i$ and off-diagonal entries $-w_{ij}$.
+The vectors of degrees of the $\beta-a_j$ are the columns of $-L$.
+We include the polynomial case of the earlier small-norm
+reduction for split orders. For the exchange of interpolation nodes
+compare \cite[proof of Lemma 2.2]{Chen}. The translations are the
+usual ones for a multigraph \cite[Section 3.1]{BN}. A reduced
+graph divisor alone can still be negative at its base point.
+Interpolation will rule this out for the degree vectors here.
+
+\begin{lemma}\label{exchange}
+If $H\in A_0$ has power-basis degree $1\le r<d$, there is a
+set $J$ of size $r$ with $v_i(H)\ge w(i,J)$ for $i\notin J$.
+Upstairs the conclusion holds with $mw$.
+If $0\ne H\in A_0$ has $N_0(H)<\kappa$, it is a scalar polynomial
+times a product of integral powers of the natural units.
+\end{lemma}
+\begin{proof}
+Choose a set $F$ of size $r+1$ maximizing
+$\sum_{i<j\in F} w_{ij}-\sum_{i\in F}v_i(H)$, with the first sum
+over pairs in $F$. Interpolation of the leading coefficient gives
+\[
+ [X^r]H=\sum_{i\in F}H(\beta_i)\bigg/
+                 \prod_{j\in F\setminus\{i\}}(\beta_i-\beta_j).
+\]
+Some $i$ satisfies $v_i(H)\ge w(i,F)$ since the left side has
+nonnegative degree. Exchange $i$ for each vertex outside $F$
+in the maximizing inequality. For $J=F\setminus\{i\}$ and
+$k\notin F$ this gives
+$v_k(H)-w(k,J)\ge v_i(H)-w(i,J)\ge0$.
+The same proof works upstairs.
+
+For the second assertion minimize negative mass
+$\sum_i\max(0,-v_i)$ among translations of the vector by $L\Z^d$.
+Each translation is realized by products of powers of the natural
+units. No generation statement is needed at this point.
+The coordinates are integral and their sum is fixed, so the
+minimizing vectors form a finite set. If a minimizer has $v_q<0$,
+choose one with that property minimizing $\sigma^t v$, where
+$L\sigma=\mathbf1-d e_q$ (the graph is connected).
+From $F=\{q\}$ adjoin any $i$ with $v_i<w(i,F)$ outside $F$.
+Stopping with complement $I\ne\varnothing$ would allow the move
+$v\mapsto v-L\mathbf1_I$. The coordinates in $I$ stay nonnegative
+and those in $F$ only increase weakly. Either the negative mass
+decreases or $v_q$ remains negative and $\sigma^tv$ drops by $|I|$.
+Thus we obtain an ordering in which every prefix $F$ has
+$v_i<w(i,F)$ for all $i\in F$. For the translated representative
+of degree $p$, interpolation on the first $p+1$ vertices is impossible,
+also for $p=0$. A nonnegative translate therefore exists.
+If its representative has positive degree, exchange gives
+$N_0(H)\ge C(J)\ge\kappa$. This proves the lemma.
+\end{proof}
+
+\begin{corollary}
+For the split centers in this section and $\ell=d$, membership of
+any $n\ge0$ in the full primitive new norm-degree spectrum is decided
+by Theorem~\ref{vector} on the finitely many $b\ge0$ with $\sum b_i=n$.
+\end{corollary}
+\begin{proof}
+The negative-mass argument of Lemma~\ref{exchange} works upstairs
+with $mL$. All the natural units used there are old. This preserves
+primitivity, newness and the sum. It can change the representative
+degree, which is why we use the full basis here.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{min}]
+For $T+c+bU_J$ the coefficient of $\beta^{|J|}$ is $b$,
+so it is primitive, and the $T$-column makes it new.
+The downstairs degrees of $U_J$ are $-w(i,I)$ on $J$ and
+$w(i,J)$ on $I$. Thus $N=W(J)$.
+
+Conversely let $u$ be primitive and new, with $N(u)\le\mu\le m\kappa+d-1$ and choose the
+\emph{largest} nonzero column index $h>0$. Then
+$mN_0(u_h)+dh\le N(u)$, so $mN_0(u_h)\le m\kappa-1$.
+Lemma~\ref{exchange} makes $u_h$ a scalar polynomial times an old
+unit. Divide by that unit.
+Each upstairs degree is now at least $m\deg u_h+h\ge1$ with
+$u_h$ denoting the new scalar column. Primitivity and newness
+exclude a scalar element. Exchange upstairs gives $J$ of size
+the positive representative degree $r$, and hence
+\[
+ N(u)\ge |J|+\sum_{i\in I}\max(1,mw(i,J))=W(J)\ge\mu .
+\]
+Equality forces degree one on every vertex of $J$, whence
+$h=1$ and $u_1$ is constant. Rescaling gives $T+H$ for $H\in A_0$,
+where $v_i(H)\le0$ on $J$ and $v_i(H)\le w(i,J)$ on $I$.
+Interpolate on $J$ together with any vertex of $I$. Every term has
+degree at most zero, so the leading coefficient is a constant $b$.
+Then $H-bU_J$ has representative degree below $r$ and evaluation
+degrees at most zero on $J$. If its degree $p$ were positive,
+$J$ would contain a positive edge by Lemma~\ref{cuts}.
+Select $p+1$ vertices of $J$ containing that edge. Every one sees
+a positive edge in this selection, contradicting interpolation.
+The remaining scalar belongs to $\C$.
+
+Comparison of the $T$-columns forces an old unit identifying two
+listed representatives to equal one. Compare the leading terms
+to identify $r,b$. If the sets differ, the two monic products
+differ by a nonzero constant. Substitution of a center in the second
+set outside the first forces all centers of the first set to be in
+one zero class. Only singletons allow this, and changing a singleton
+within its class merely changes $c$. For example, for centers $0,1,S$
+the expressions $T+\beta$ and $T+1+(\beta-1)$ coincide.
+\end{proof}
+
+For centers $0,1,S,S+1$, the value $2m+2$ is attained by
+$T+\beta(\beta-P(T))$. If an old unit $V$ made this linear in
+$\beta$, comparison of columns would make both $V$ and
+$V\beta(\beta-S)$ linear. The latter has degree $\deg_X V+2$
+between two and three, before any reduction modulo the quartic.
+For comparison, in case 2 of Lemma~\ref{cuts} multiplication by
+$\beta-a_i$ gives a linear representative since $U_J(\beta-a_i)=-1$.
+This proves the last assertion of Theorem~\ref{min}. The value
+of the binary minimum is already in the earlier calculations for
+separated branches. Here we classify the full-basis orbits.
+
+\begin{proposition}\label{two}
+Below $m\kappa+d$ all positive columns of a primitive new element
+become scalar polynomials after division by one old unit. This
+threshold is sharp. For $m\ge3$ the first degree at which two
+positive columns can be independent over $\C(S)$ is $\mu+d$.
+\end{proposition}
+\begin{proof}
+Each nonzero positive column is a scalar polynomial times an old
+unit by Lemma~\ref{exchange}. If the unit vectors $p,q$ of two
+columns differ, applying the lemma to the units themselves gives
+$p-q=Lz$ for an integral nonconstant $z$.
+Summing $Lz$ on the maximum set of $z$ gives at least $\kappa$.
+Thus $\sum_i\max(p_i,q_i)\ge\kappa$ and $N\ge m\kappa+d$.
+Equal vectors identify the units up to constants. For $s_i=\kappa$
+take $1+T(\beta-a_i+c)$, choosing
+$c\notin\{a_i-a_j:j\in E_i\}$ to avoid cancellation.
+This element is primitive and new, of degree $m\kappa+d$.
+Its positive column has norm degree $\kappa>0$ but is primitive
+over $\C[S]$, so cannot be a scalar times a unit.
+
+For independent columns $u_j,u_k$ with $j>k>0$ put
+$x=T^{j-1}u_j+T^{k-1}u_k$. Then $N(u)\ge d+N(x)$.
+Dividing $x$ by its polynomial content leaves a primitive new
+element, since a scalar times an old element has collinear columns.
+Hence $N(x)\ge\mu$. For $ms_i+|E_i|=\mu$ take
+$(T+1)(\beta-a_i)+T^2$. It is primitive by $\gcd(T+1,T^2)=1$,
+has independent positive columns and degree $\mu+d$, by summing
+$2$ on $E_i$ and $mw_{ij}+1$ off that class.
+\end{proof}
+\begin{example}[The two thresholds can differ]\label{thresholds}
+Take the eleven centers $0,1,2,3,4$ and $S^4+jS$ for
+$0\le j\le5$, and take any cubic $P$. The two types have
+$(s_i,|E_i|)=(24,5)$ and $(25,1)$ respectively. Thus $\kappa=24$
+and $\mu=76$. For $T+\beta-a_i$ the two types give $77$ and
+$76$. The element $1+T(\beta+5)$ gives $m\kappa+d=83$, whereas
+$1+T(\beta-1)$ gives $82$ by cancellation at the center $1$.
+Finally $(T+1)(\beta-a_i)+T^2$ gives $88$ or $\mu+d=87$
+according to the type. These computations use $S=P(T)$ throughout.
+\end{example}
+
+\section{The entire spectrum from finitely many tests}
+Write $\mathcal N_\ell$ for the degrees of primitive new elements
+using the first $\ell$ powers, in the split-center setting of
+Theorem~\ref{min}.
+
+\begin{theorem}\label{apery}
+One has $\mathcal N_d+d\subseteq\mathcal N_d$ and
+\[
+ [m\kappa+(d-1)(d-2),\infty)\cap\Z\subseteq\mathcal N_2
+ \subseteq\mathcal N_d.
+\]
+Thus the full spectrum is specified by the first attainable degree
+in each residue class modulo $d$. All $d$ starting values are
+computable by the finite vector tests above.
+\end{theorem}
+\begin{proof}
+Multiply a primitive new element by an old unit to make its degrees
+nonnegative by the reduction above. Call the result $u$.
+For $c\in\C$ the degrees of $Tu+c$ are then exactly one larger
+at every vertex. At least one nonscalar coordinate of $Tu$ is a
+nonzero polynomial. Avoid the finitely many $c$ giving a common
+zero at one of its roots. This gives primitivity. If $Tu+c$ were
+old, then $Tu$ would be old, so the columns of $u$ would be
+collinear over $\C(S)$ by expansion of $1/T$ in the field basis.
+This contradicts the independent pair above. In particular
+this step stays within any prescribed number of coordinates once
+the initial vector is nonnegative.
+
+For the second assertion fix $s_i=\kappa$. Take a polynomial $Y$
+of degree $L\ge d-2$ outside $\C[P]$ and put
+$X=[\beta_i(P)Y]_++Z$, where the brackets take the polynomial part
+and $Z$ has degree $0\le e\le d-2$. Such $Y$ exist since adding
+a multiple of $T$ allows at most one old choice. A generic $Z$
+avoids cancellation at any tied root and avoids a common zero with
+$Y$ at any of its finitely many zeros. The $i$th degree of $X-\beta Y$
+is $e$, and every other degree is $L+mw_{ij}$. Thus
+$m\kappa+(d-1)L+e$ occurs. These intervals are consecutive.
+Testing from $\mu$ through $m\kappa+(d-1)(d-2)+d-1$ now suffices.
+\end{proof}
+This procedure uses full-basis unit reduction for each fixed $m$.
+It does not give a common finite Laurent prefix for varying $m$.
+The binary tail used here is a sufficient interval already present
+in the earlier binary calculations.
+
+\begin{corollary}\label{cubic}
+For all cubic split-center configurations,
+$\mathcal N_2=\mathcal N_3=[\mu,\infty)\cap\Z$.
+\end{corollary}
+\begin{proof}
+Here $m\kappa+1\le\mu\le m\kappa+2$ since a zero class has
+size at most two. The minimum occurs already in the binary layer
+and the binary tail begins no later than $m\kappa+2$.
+\end{proof}
+
+
+
+\section{The last coordinate is redundant}
+
+\begin{theorem}\label{last}
+For all the split centers above and every $m\ge2$,
+$\mathcal N_{d-1}=\mathcal N_d$. For a norm degree $n$ with
+$n\le m\sum_{i<j}w_{ij}$ the highest power can be removed within
+the same old-unit orbit. For larger degrees we assert only the
+existence of a representative of the same norm degree.
+\end{theorem}
+\begin{proof}
+Put $W_*=\sum_{i<j}w_{ij}$. We first consider $n\le mW_*$ in
+$\mathcal N_d$. Start with a nonnegative degree vector of a primitive
+new element of degree $n$, using Lemma~\ref{exchange} and its proof.
+Whenever $b_i\ge ms_i$, multiply by $\beta-a_i$.
+This is precisely a legal chip-firing move with $mw_{ij}$ parallel
+edges between $i$ and $j$. At termination $b_i<ms_i$ for all $i$,
+so interpolation on all $d$ vertices makes the coefficient of
+$\beta^{d-1}$ zero.
+
+We recall why an infinite play is impossible here. The edge count
+threshold below equality is classical \cite[Theorem 2.3(c)]{BLS}.
+For the last-firing argument see also \cite[proof of Theorem 3.1,
+p.~8 of the preprint]{KT}. In an infinite play some
+vertex fires infinitely often, hence so does every neighbor since
+the number of chips is bounded. Stop after every vertex has fired
+and order vertices by their last firings, latest first. Vertex $i$
+has received, since its own last firing, at least
+\[
+ x_i=m\sum_{j<i}w_{ij}
+\]
+chips. Thus $n\ge\sum_i x_i=mW_*$. Equality can occur in
+general chip-firing. Here it forces $b_i=x_i$ for all $i$ in
+the current vector. A nonzero column $u_h$ with $h>0$ now satisfies
+$v_i(u_h)<\sum_{j<i}w_{ij}$ at every vertex. If its representative
+has degree $p$, interpolation on the first $p+1$ vertices would
+give a leading coefficient of negative degree. This excludes all
+positive columns, contrary to newness.
+
+For $n>mW_*$ we construct representatives of power-basis degree
+at most $d-2$. If all edges are positive, then
+$W_*-\kappa\ge(d-1)(d-2)/2$, by removing a vertex of minimum
+weighted degree. Theorem~\ref{apery} suffices. Otherwise order
+the vertices so that the last two are in one zero class and the
+first vertex is outside that class. Use $x_i$ as above for this
+order and write
+\[
+ B_j=\prod_{k=1}^j(\beta-a_k),\qquad 0\le j\le d-2 .
+\]
+At vertex $i$ the degree of $B_j$ upstairs is
+$m\sum_{k\le j}w_{ik}$ for $j<i$, and $-m\sum_{k>j}w_{ik}$
+for $j\ge i$. The maximum is $x_i$, attained at $j=i-1$ for
+$i<d$ and at $j=d-2$ for $i=d$ since $w_{d-1,d}=0$.
+A general complex linear combination $F$ of these products realizes
+$x$, by avoiding one proper hyperplane per vertex.
+
+For $2\le e\le d$ let $G$ be a general linear combination of
+$B_{d-e},\ldots,B_{d-2}$. Each of the last $e$ vertices has
+a maximizing prefix among them. Thus in $F+TG$ the last $e$ degrees
+rise by one. At an earlier vertex $i$ all terms of $TG$ have degree
+at most one. If $x_i>0$, then $x_i\ge m$. If $x_i=0$, vertex $i$
+belongs to the first zero class, so the last vertex gives a positive
+edge and the terms have degree at most $1-m$.
+For $e=1$ let $k$ be the length of the initial run of vertices in
+the first zero class. Put $G=B_{k-1}$. Only vertex $k$ rises.
+Indeed earlier vertices see the last vertex in the complementary
+set. Later vertices outside the first class miss the positive edge
+to $k$ in the prefix, and later vertices in that class have
+$x_i\ge m$ because of vertex $k+1$.
+
+These choices give nonnegative degrees of sum $mW_*+e$.
+The $T$-column is nonzero and the top coefficient of $F$ in
+degree $d-2$ can be chosen nonzero. This coefficient survives in
+$F+TG$ because the two columns have different residues modulo $m$.
+Adjust the constant term of $F$
+by a general complex constant to avoid common roots, preserving the
+degrees since only finitely many values are excluded. This supplies
+$d$ consecutive values, and the operation $u\mapsto Tu+c$ in
+Theorem~\ref{apery} preserves the coordinate restriction for these
+nonnegative vectors. This completes the proof.
+\end{proof}
+For example, for the ordered centers $0,S,2S,2S+1$ the base
+vector is $(0,m,2m,2m)$. The choice $G=B_1$ raises only the
+second entry. A general combination of $B_1,B_2$ raises the last
+three, as needed when $e=3$. A single prescribed prefix would
+therefore be insufficient for this construction.
+The larger-degree qualification in Theorem~\ref{last} is necessary.
+For $0,1,S$ with $S=T^3$, take
+$u=T+T^2\beta+\beta^2$. It is primitive and new, with vector
+$(1,2,6)$ and norm degree $9>mW_*=6$. Its three columns
+$\beta^2,1,\beta$ are independent over $\C(S)$. Multiplying
+by any old unit preserves their rank, so no such multiple is
+linear in $\beta$. Yet $1+2T^2-T^2\beta$ is primitive and new
+with vector $(2,2,5)$ and the same norm degree.
+
+\begin{example}\label{four}
+Even in degree four the preceding equality need not extend one
+step further. Take $0,1,2,S$ and $m=3$. Then $T+\beta(\beta-P)$
+has degree eight. For a primitive new $X-\beta Y$ we have $Y\ne0$. Put $L=\deg Y$
+and choose a closest branch, of error degree $e$. One has
+$e+L\ge1$ by the binary determinant estimate of Section~2.
+The other errors have degrees $\max(e,L+3w_{ij})$ by minimality,
+including ties. For $e<0$ one has $L\ge3s_i$, since otherwise
+$X=a_i(P)Y$, excluded by primitivity and newness. Hence
+$N=3s_i+3L+e\ge3s_i+2L+1>8$. For $e\ge0$ a closest center $S$
+already gives at least nine. At a constant center $e\ge L+3$
+gives at least twelve, and otherwise $N=3+3\max(e,L)+\min(e,L)$,
+which cannot be eight.
+\end{example}
+
+
+\section{One moving center}
+Fix distinct $c_1,\ldots,c_{d-1}\in\C$ and take the centers
+$c_1,\ldots,c_{d-1},S$. Call this the star family, in view of
+its difference graph. Write
+\[
+ G(X)=\prod_{i=1}^{d-1}(X-c_i),\qquad x=\beta,\qquad S=x+1/G(x).
+\]
+Thus $K_0=\C(x)$ and $A_0=\C[x,1/G(x)]$. The points over infinity
+are $\Omega=\{c_1,\ldots,c_{d-1},\infty\}$ on the $x$-line, each
+a simple pole of $S$. Intervals below are intervals of integers.
+\begin{proposition}\label{strictvectors}
+In this family, for every $m\ge2$, the sets of attainable branch
+vectors grow strictly at every step from two powers to $d$ powers.
+\end{proposition}
+\begin{proof}
+For $2\le\ell<d$, the primitive new element $T+x^\ell$ has
+vector $(1,\ldots,1,m\ell)$. Suppose an element with this vector
+used only $1,x,\ldots,x^{\ell-1}$. Interpolate at any $\ell$
+bounded branches. All differences there have degree zero and all
+Lagrange coefficients have degree at most zero. Every coefficient
+of the representative would have $T$-degree at most one. At the
+moving branch its degree would be at most
+$1+m(\ell-1)<m\ell$, a contradiction.
+\end{proof}
+For example, with $0,1,S$ and $S=T^2$, $T+x^2$ gives
+$(1,1,4)$, while $1-(T^2+T)x$ gives $(0,2,4)$.
+The branch tending to zero begins with $-1/S$. Both sums equal
+six, in agreement with Corollary~\ref{cubic}.
+\begin{theorem}\label{rational}
+For arbitrary $m\ge2$ the full spectrum in this family is
+\[
+ \{ma:a\in\Z,\ a\ge d\}\ \cup\
+ \bigcup_{\substack{a\ge1\\1\le t<m}}
+ [\,ma+\max(1,d-a)t,\ ma+dt\,].
+\]
+\end{theorem}
+\begin{proof}
+Write $b_i=ma_i'+r_i$ with $0\le r_i<m$, let $a=\sum a_i'$,
+$t=\max r_i$. Since $A_0$ is the ring of rational functions
+regular off $\Omega$, the dimension of $V_h$ in the full basis is
+\[
+ \max(0,1+a-\#\{i:r_i<h\}).
+\]
+Indeed multiplying by suitable powers of the $x-c_i$ converts the
+bounds into a single polynomial degree bound at infinity.
+The rank condition of Theorem~\ref{vector} says $a\ge1$.
+A bound at a specified point can be attained exactly when the space
+for the required column is nonzero, by decreasing just that bound.
+If $t=0$, the remaining condition is $\dim V_1>0$, or $a\ge d$.
+If $t>0$ the strongest condition is $\#\{i:r_i<t\}\le a$.
+Starting with all residues equal to $t$, one may decrease up to
+$\min(a,d-1)$ of them independently by any amount from zero to $t$.
+All sums in the stated interval occur, and $a$ can be distributed
+among the $a_i'$ arbitrarily.
+\end{proof}
+
+\begin{example}[Why the order matters]\label{normal}
+Even for the star family the set of all degree vectors in the
+normalization need not be invariant under substitutions of the
+same degree. Take $G(X)=X^2+X+1$. For $P=T^2+1$ we have
+$T^2=x^3/G(x)$, so $T/x$ is integral over the order since its
+square is $x/G(x)$. Its vector is $(1,1,-1)$, listing the
+two constant centers first. This vector cannot occur in the
+order. The sum of the floors upon division by two is $-1$,
+so even $V_0$ is zero. For $P=T^2$ one has
+\[
+ T^2=(x+1)(x^2+1)/G(x).
+\]
+Now the order $\C[x,1/G(x),T]$ is normal, since this double
+cover of the affine line with the zeros of $G$ removed has only
+simple branch zeros and is smooth. The vector is therefore absent
+even in the normalization. This example compares unrestricted
+vectors in the two normalizations. It makes no assertion about
+primitive coordinates or a change in the integer spectrum.
+\end{example}
+
+\subsection{The first block for quadratic substitution}
+Now $m=2$. By Theorem~\ref{vector} we may take $S=T^2$.
+Write $r=\ell-1$, so that $1\le r<d$ is the highest permitted
+power of $x$. Put
+\[
+ I_d=[d+1,2d],\qquad
+ B_r=I_d\cap\big([d+1,d+2r]\cup[2d-r,2d]\big).
+\]
+\begin{theorem}\label{star}
+In the star family with quadratic substitution the following hold.
+Representatives may have complex coefficients even when the centers
+are real.
+\begin{enumerate}
+\item For any distinct complex constants, $B_r\subseteq\mathcal N_{r+1}$,
+and $\mathcal N_{r+1}=[d+1,\infty)$ if $3r\ge d-1$.
+\item For constants algebraically independent over $\Q$,
+$\mathcal N_{r+1}\cap I_d=B_r$. With $r_*=\lceil(d-1)/3\rceil$,
+each inclusion $\mathcal N_{r+1}\subseteq\mathcal N_{r+2}$
+is strict for $1\le r<r_*$, and all layers from $r_*+1$ on coincide.
+\item For arbitrary distinct real constants, the same first-block
+formula holds if $d\ge5r-5$. More generally
+\[
+ n\in(\mathcal N_{r+1}\cap I_d)\setminus B_r
+ \quad\Longrightarrow\quad n\ge 3d-6r+5 .
+\]
+In particular $d+2r+1$ witnesses a strict inclusion whenever
+$d\ge\max(3r+2,4r-1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Constructions for Theorem~\ref{star}]
+The minimum is $d+1$ by Theorem~\ref{min}. For $1\le R\le r$
+take coprime $p,q\in\C[X]$ of degree $R$, with $p$ nonzero at
+all constant centers and $q$ zero at exactly $t$ distinct centers,
+$0\le t\le R$. The two are independent, so $p(x)+Tq(x)$ is
+primitive and new. Its degrees are zero at those $t$ centers,
+one at the other constant centers and $2R+1$ at infinity. This
+gives every integer from $d+R$ to $d+2R$. For $1\le j\le r$,
+let $J$ have size $j$ and contain the moving center.
+Then $T+U_J$ gives $2d-j$, since each outside vertex has one
+edge of weight one into $J$. Finally $x+T^2+T$ gives $2d$.
+All vectors are nonnegative. If $3r\ge d-1$ these intervals
+cover $I_d$ and the shift by $d$ gives the whole tail.
+\end{proof}
+
+\begin{lemma}\label{ratio}
+Suppose $n\in(\mathcal N_{r+1}\cap I_d)\setminus B_r$.
+There exist integers $D\ge1$, $0\le t\le D$, $C\ge0$ and a
+nonzero $H\in\C[S,X]$ of $X$-degree $k\le r-D$ such that
+\[
+ n=d+2D+2C-t,\qquad C>k,\qquad C\le (d-r-1-D)/2 .
+\]
+Here $C$ counts the zeros with multiplicity of
+$H(x+1/G(x),x)$ off $\Omega$.
+\end{lemma}
+\begin{proof}
+Write the candidate as $A(S,x)+TB(S,x)$, both columns of
+$X$-degree at most $r$. They are independent over $\C(S)$.
+Their ratio on the $x$-line is a nonconstant reduced fraction
+$p(x)/q(x)$ of degree $D=\max(\deg p,\deg q)$. Let $C$ initially
+count their common zeros off $\Omega$ with minimum multiplicity.
+If $a_i',b_i'$ are the pole orders of $A,B$ at the points of
+$\Omega$ (allowed to be negative), then
+\[
+ \sum_i\max(a_i',b_i')=D+C .
+\]
+Indeed write the two rational functions as $hp,hq$. Off $\Omega$
+the multiplier $h$ has no poles and its zeros contribute $C$.
+On $\Omega$ the maximum for $p,q$ contributes only $D$ at infinity.
+Let $t$ count the distinct poles of $p/q$ on $\Omega$.
+The degree at a branch is $\max(2a_i',2b_i'+1)$, which proves the
+formula for $n$, since precisely the $t$ points with $a_i'>b_i'$
+lose one from $2\max(a_i',b_i')+1$. Since $n<2d-r$ and $t\le D$,
+we obtain $D+2C\le d-r-1$. Therefore $Aq-Bp$ has $X$-degree
+at most $r+D<d$.
+It vanishes at $x$ and is identically zero in $\C[S,X]$.
+Coprimality gives $A=Hp$, $B=Hq$ in this polynomial ring,
+and $k\le r-D$. Finally $n>d+2r$ gives $C>r-D\ge k$.
+\end{proof}
+
+
+\begin{lemma}\label{count}
+With $H,C,k$ as in Lemma~\ref{ratio} one has
+\[
+ \operatorname{trdeg}_{\Q}\Q(c_1,\ldots,c_{d-1})\le C+k+1 .
+\]
+For distinct real constants one also has $d-1\le C+3k$.
+\end{lemma}
+\begin{proof}
+Put $L=\deg_S H$, $B(X)=[S^L]H(S,X)$. Form the polynomial
+\[
+ J(X)=G(X)^L H(X+1/G(X),X)
+     =h(X)\prod_{i\in E}(X-c_i)^{z_i},
+\]
+where $E$ is the support of its zeros among the centers,
+$z_i>0$, and $h$ has degree $C$. At all the constant centers
+$J(c_i)=B(c_i)$ by expansion in $S$. Thus for $b=|E|$,
+$U=\prod_{i\in E}(X-c_i)$ divides $B$, and $b\le k$. Put
+$Q=\prod_{i\in E}(X-c_i)^{z_i-1}$, $B_1=B/U$.
+At the remaining $d-1-b$ centers we have
+\[
+ h Q=B_1,\qquad \deg B_1\le k-b
+\]
+as a relation of values. It is not a polynomial identity since
+$C>k$. Scale both sides so that $h$ is monic. The remaining
+centers are algebraic over a field generated by the $b$ centers
+in $E$, the $C$ lower coefficients of $h$ and at most $k-b+1$
+coefficients of $B_1$. This proves the first bound.
+
+Suppose now that the centers are real. Take real parts after the
+scaling, keeping the same notation for $h,B_1$. The leading
+coefficient of $h$ remains one and $Q$ is real. If $B_1$ is zero,
+then $d-1-b\le C$ and we are done. Otherwise discard the $a$
+remaining centers where $B_1$ vanishes, dividing $h$ and $B_1$
+by the corresponding common linear factors. Denote the new
+polynomials by $u,v$, of degrees $C-a$ and at most $k-b-a$.
+At $M=d-1-b-a$ ordered points the rational function $uQ/v$ is one.
+Its derivative has numerator
+\[
+ Q(u'v-uv')+Q'uv .
+\]
+It is nonzero by the degree inequality. Away from $E$ it has at
+most $C-a+k-b-a+b-1$ distinct zeros, since each root of $Q$ of
+multiplicity $z$ contributes a factor of multiplicity at least
+$z-1$ to this numerator. Of the $M-1$ intervening intervals,
+at most $k-b-a$ contain a zero of $v$, and at most $b$ contain
+a point in $E$. On every other interval Rolle's theorem gives
+a distinct derivative zero outside $E$. Consequently
+\[
+ M-1\le (k-b-a)+b+(C+k-2a-1),
+ \qquad d-1\le C+2k+b-2a\le C+3k .
+\]
+One must allow for intervals meeting $E$. A derivative zero
+forced between equal values can be at an excluded point, as for
+$X^2$ on $[-1,1]$ with $0$ excluded.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{star}]
+An extra value requires $d\ge3r+2$. By Lemma~\ref{ratio},
+$C+k+1\le (d+r-2)/2<d-1$. This proves the assertion under
+algebraic independence, and in fact whenever the transcendence
+degree exceeds $(d+r-2)/2$. For real centers Lemma~\ref{count} gives
+\[
+ n\ge d+D+2(d-1-3r+3D)\ge3d-6r+5 .
+\]
+This contradicts $n<2d-r$ if $d\ge5r-5$. If $d\ge3r+2$ then
+$d+2r+1$ lies in the proposed gap and belongs to $B_{r+1}$.
+For $d\ge4r-1$ the real lower bound excludes that value in the
+preceding layer. These observations give the claimed inclusions.
+\end{proof}
+
+\begin{corollary}\label{long}
+For each $k\ge1$ take $d=\max(3k+2,4k-1)$, constant centers
+$0,1,\ldots,d-2$, and the moving center $S$. For every quadratic
+substitution the first $k$ inclusions
+$\mathcal N_2\subsetneq\cdots\subsetneq\mathcal N_{k+2}$ are strict.
+\end{corollary}
+\begin{proof}
+Apply part 3 for $r=1,\ldots,k$. For $P=T^2$ the witness
+$x^{r+1}+T$ has degree one at each constant center and $2r+2$
+at the moving center, giving exactly $d+2r+1$.
+\end{proof}
+
+\subsection{Exceptional real configurations}
+\begin{proposition}\label{exceptional}
+The bound $3d-6r+5$ for additional degrees is attained for every
+even $r\ge4$ at $d=5r-6$. At $d=4r-2$ for the same $r$, the
+integer $d+2r+1$ can already occur in $\mathcal N_{r+1}$.
+In particular for $d=14$ the first layer equal to the full
+spectrum can depend on the constants.
+\end{proposition}
+\begin{proof}
+For the two assertions respectively choose
+\[
+ (d,C)=(5r-6,2r-4)\quad\text{or}\quad (4r-2,r).
+\]
+Put $k=r-1$ and
+\[
+ U(X)=\prod_{j=1}^k(X-4j),\qquad
+ h(X)=\prod_{j=1}^{C}(X+4j),\qquad
+ W(X)=U(X)^2(X-4)^r .
+\]
+Then $hW-1$ is monic of degree $d$ and has at least $C+2k=d-r$
+distinct real roots. Indeed it is negative at the displayed
+roots of $hW$. On at least one side of every negative simple
+root, and on both sides of each positive root, its value at
+distance two is positive, since the sign of $hW$ there is positive
+and each factor has absolute value at least two. The resulting
+open intervals are disjoint.
+
+Let $V$ be the monic polynomial on any $d-r$ of these distinct
+roots and put $A=(hW-1)/V$. Take the $d-1$ roots of $G=UV$
+as the constant centers. The polynomial
+\[
+ H(S,X)=(S-X)U(X)+A(X)
+\]
+has $X$-degree $r-1$, since $A$ is monic of degree $r$ and the
+next coefficient involves $S$. At $x$ it equals $hW/V$, giving
+exactly $C$ zeros off $\Omega$. Now $(x+T)H(S,x)$ has degree
+$r$ in $x$ and is new. It is primitive since $H(S,4)=A(4)\ne0$
+and $X+T$ is monic. Its norm degree is $d+1+2C$, as $x+T$
+has degree $d+1$ and the old factor contributes $2C$. This gives
+the asserted values, strictly between $d+2r$ and $2d-r$.
+
+At $(d,r)=(14,4)$ the extra value is $23$, the sole missing
+integer in $B_4$. To obtain all degrees $23+jd$ for $j\ge0$,
+first apply the shift operation repeatedly to $x+T$, which has
+nonnegative degrees, and only then multiply by $H$. Each shifted
+factor has $X$-degree one. The product has $X$-degree $r<d$, so no reduction modulo
+$f$ is needed. It is primitive by Gauss's lemma, and multiplication by the nonzero old factor cannot turn
+a new element into an old one, by comparison of columns.
+Thus $\mathcal N_5=[15,\infty)$ in this configuration, whereas
+$\mathcal N_4$ still misses $21$ by Theorem~\ref{star}. For
+algebraically independent constants $\mathcal N_5$ misses $23$
+and $\mathcal N_6$ is the first full layer. The center difference
+degrees are identical in the two examples.
+\end{proof}
+The order of the operations matters here. For $d=14$ the old
+factor $H=hW/V$ has downstairs degree $-6$ at $4$, degree $-2$
+at the other two roots of $U$, degree one at each of the ten
+chosen roots of $V$ and degree four at infinity. Thus $(x+T)H$
+has vector
+\[
+ (-11,-3,-3,\underbrace{3,\ldots,3}_{10},10).
+\]
+Adding a nonzero constant to $T(x+T)H$ replaces all three negative
+entries after the shift by zeros and gives degree $51$.
+Shifting the linear factor first gives degree $37$, as required.
+
+\paragraph{Use of AI tools.}
+The manuscript was primarily generated and prepared with AI assistance. Independent human verification of the mathematical arguments is not claimed.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BN} M. Baker and S. Norine,
+\href{https://arxiv.org/abs/math/0608360}{Riemann--Roch and Abel--Jacobi theory on a finite graph},
+Adv. Math. 215 (2007), 766--788.
+\bibitem{Kum} D. Bartoli, A. M. Masuda, M. Montanucci and L. Quoos,
+\href{https://arxiv.org/abs/1804.01086}{Pure gaps on curves with many rational places},
+Finite Fields Appl. 53 (2018), 287--308, arXiv:1804.01086.
+\bibitem{BLS} A. Bj\"orner, L. Lov\'asz and P. W. Shor,
+\href{https://lovasz.web.elte.hu/morepapers/chips.pdf}{Chip-firing games on graphs},
+European J. Combin. 12 (1991), 283--291.
+\bibitem{CMT} A. S. Castellanos, E. A. R. Mendoza and G. Tizziotti,
+\href{https://arxiv.org/abs/2504.12453}{On generalized Weierstrass semigroups
+in arbitrary Kummer extensions of $\mathbb F_q(x)$},
+Finite Fields Appl. 112 (2026), 102808, arXiv:2504.12453.
+\bibitem{Chen} P. Chen,
+\href{https://aixiv.online/html/2612.10221v1}{Split Thue equations with strictly increasing
+degrees and a diameter criterion for units}, aiXiv 2612.10221v1, preprint.
+\bibitem{Delgado} F. Delgado,
+\href{https://doi.org/10.1090/S0002-9939-1990-0990420-2}{The symmetry of the Weierstrass generalized semigroups and affine embeddings},
+Proc. Amer. Math. Soc. 108 (1990), 627--631.
+\bibitem{FJP} C. Fuchs, A. Jurasi\'c and R. Paulin,
+\href{https://arxiv.org/abs/1412.3216v2}{Elementary resolution of a family of quartic Thue equations over function fields},
+\emph{Monatsh. Math.} 180 (2016), 205--211.
+\bibitem{FJ} C. Fuchs and B. Jadrijevi\'c,
+\href{https://doi.org/10.1017/S0305004107000217}{On a parametric family of Thue inequalities over function fields},
+\emph{Math. Proc. Cambridge Philos. Soc.} 143 (2007), 9--23.
+\bibitem{Gaal} I. Ga\'al,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa51/aa5117.pdf}{Inhomogeneous norm form equations over function fields},
+Acta Arith. 51 (1988), 61--73.
+\bibitem{KT} V. Kiss and L. T\'othm\'er\'esz,
+Chip-firing games on Eulerian digraphs and
+NP-hardness of computing the rank of a divisor on a graph,
+Discrete Appl. Math. 193 (2015), 48--56,
+\href{https://arxiv.org/abs/1407.6958}{arXiv:1407.6958}.
+\bibitem{Mah} H. Maharaj,
+\href{https://doi.org/10.1109/TIT.2004.833356}{Code construction on fiber products of Kummer covers},
+IEEE Trans. Inform. Theory 50 (2004), 2169--2173.
+\bibitem{Mason} R. C. Mason,
+\href{https://www.sciencedirect.com/science/article/pii/0022314X86900697}{Norm form equations I},
+J. Number Theory 22 (1986), 190--207.
+\bibitem{MW} J. J. Moyano-Fern\'andez, W. Ten\'orio and F. Torres,
+\href{https://arxiv.org/abs/1706.03733}{Generalized Weierstrass semigroups and
+their Poincar\'e series}, Finite Fields Appl. 58 (2019), 46--69,
+arXiv:1706.03733.
+\bibitem{Zi} V. Ziegler,
+\href{https://doi.org/10.5802/jtnb.587}{Thomas' conjecture over function fields},
+J. Th\'eor. Nombres Bordeaux 19 (2007), 289--309.
+\end{thebibliography}
+\end{document}
